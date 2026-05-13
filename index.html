@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulario con Gráfico</title>
+
+    <!-- Librería Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        body{
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .contenedor{
+            width: 700px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 10px rgba(0,0,0,0.2);
+        }
+
+        h1{
+            text-align: center;
+            color: #333;
+        }
+
+        form{
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: center;
+        }
+
+        input{
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button{
+            padding: 10px 20px;
+            border: none;
+            background-color: #007BFF;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background-color: #0056b3;
+        }
+
+        canvas{
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="contenedor">
+
+        <h1>Gráfico de Ventas por Mes</h1>
+
+        <!-- Formulario -->
+        <form id="formularioVentas">
+
+            <input 
+                type="text" 
+                id="mes" 
+                placeholder="Ingrese el mes"
+                required
+            >
+
+            <input 
+                type="number" 
+                id="venta" 
+                placeholder="Ingrese la venta"
+                required
+            >
+
+            <button type="submit">
+                Agregar
+            </button>
+
+        </form>
+
+        <!-- Área del gráfico -->
+        <canvas id="miGrafico"></canvas>
+
+    </div>
+
+    <script>
+
+        // Datos iniciales de la aplicación
+        let meses = ["Enero", "Febrero", "Marzo"];
+        let ventas = [12000, 18000, 15000];
+
+        // Obtener canvas
+        const ctx = document.getElementById('miGrafico');
+
+        // Crear gráfico
+        const miGrafico = new Chart(ctx, {
+
+            type: 'bar',
+
+            data: {
+
+                labels: meses,
+
+                datasets: [{
+                    label: 'Ventas Mensuales',
+                    data: ventas,
+                    borderWidth: 1
+                }]
+            },
+
+            options: {
+
+                responsive: true,
+
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+
+        });
+
+        // Evento del formulario
+        document.getElementById("formularioVentas")
+        .addEventListener("submit", function(evento){
+
+            evento.preventDefault();
+
+            // Obtener valores
+            let mes = document.getElementById("mes").value;
+            let venta = document.getElementById("venta").value;
+
+            // Agregar datos a los arreglos
+            meses.push(mes);
+            ventas.push(venta);
+
+            // Actualizar gráfico
+            miGrafico.update();
+
+            // Limpiar campos
+            document.getElementById("mes").value = "";
+            document.getElementById("venta").value = "";
+
+        });
+
+    </script>
+
+</body>
+</html>
